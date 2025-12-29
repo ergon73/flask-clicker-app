@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <h1 class="h3 mb-3">Кликер!</h1>
+          <p class="mb-4">Количество кликов - <strong>{{ current_user.clicks }}</strong></p>
+          <a class="btn btn-success" href="{{ url_for('click') }}">Кнопка</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

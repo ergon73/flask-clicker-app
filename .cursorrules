@@ -1,0 +1,48 @@
+# Cursor rules: VD09 Flask Clicker (PythonAnywhere)
+# Keep this file in the repository root.
+
+## Project goal
+Build a minimal Flask web app:
+- Auth: register/login/logout (Flask-Login)
+- Clicker: per-user click counter persisted in SQLite
+- Ready for PythonAnywhere deployment by uploading files and pressing Reload
+
+## Source of truth
+- Follow genai-readme.md exactly.
+- Do not invent new requirements or extra features.
+
+## Hard constraints
+- Python 3.10+
+- Single global `app = Flask(__name__)` (NO factory, NO blueprints)
+- SQLite DB filename: clicker.db
+- Routes and endpoint names MUST be: index, register, login, logout, click
+- / and /click must be protected with @login_required
+- UI Russian strings must match the spec (do not “improve” wording)
+- Templates must live in app/templates/
+
+## Must create / keep
+- app/__init__.py, app/models.py, app/forms.py, app/routes.py
+- app/templates/base.html, index.html, login.html, register.html
+- main.py
+- requirements.txt
+- .gitignore
+
+## Forbidden
+- Docker, migrations (Alembic/Flask-Migrate), REST APIs, email confirmation, OAuth, admin panels
+- Unrequested dependencies
+- Refactors that change file paths or endpoint names
+
+## Quality bar
+- PEP8-ish formatting, clear names, no dead code
+- No obvious security footguns: passwords must be bcrypt-hashed, no plaintext storage
+- No debug server on PythonAnywhere (it’s behind WSGI); keep debug block only under `if __name__ == "__main__":`
+
+## Self-check before finishing a change
+1) `python -m compileall .` passes
+2) Local run: `python main.py` starts and pages render
+3) Manual smoke flow:
+   - /register → create user
+   - /login → login
+   - /click → increments, redirects back
+   - /logout → back to /login
+4) No broken imports, no TemplateNotFound
